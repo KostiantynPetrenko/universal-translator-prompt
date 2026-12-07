@@ -2,7 +2,7 @@
 
 A single prompt that turns ChatGPT, Claude, Gemini or any other AI chat into a quiet, accurate translator for **any pair of languages**.
 
-You paste it once into a project (or a Gem), open a chat there, switch on voice mode and talk. The assistant speaks the translation aloud and nothing else.
+You paste it once into a project (or a Gemini skill), open a chat there, switch on voice mode and talk. The assistant speaks the translation aloud and nothing else.
 
 > **Voice only.** This translator is made for voice mode in the mobile app: you speak, the other person speaks, the phone says the translation out loud. Use it as a live interpreter in a shop, a taxi or a hotel. Typed chat technically works too, but it is not how the prompt is meant to be used and the guides below assume voice.
 
@@ -29,7 +29,7 @@ You paste it once into a project (or a Gem), open a chat there, switch on voice 
 |---|---|---|
 | ChatGPT | Project → Project settings → Instructions | [ChatGPT](#chatgpt) |
 | Claude | Project → Set project instructions | [Claude](#claude) |
-| Gemini | Gem → Instructions | [Gemini](#gemini) |
+| Gemini | Customize → Skills → Create manually | [Gemini](#gemini) |
 | Anything else | Custom instructions / bot / space, or the first message | [Other assistants](#other-assistants) |
 
 > The pictures below are simplified schematics. Menu names and positions change from time to time, so the real screens may look a little different.
@@ -40,19 +40,23 @@ You paste it once into a project (or a Gem), open a chat there, switch on voice 
 
 Uses **Projects**. Instructions saved in a project apply to every chat inside it.
 
-**1. Create a project.** In the left sidebar click **New project**, type a name such as `Translator`, click **Create project**.
+**1. Create a project.** On the web, hover over **Projects** in the sidebar and click **+** (New project). In the phone app, tap **+**. Type a name such as `Translator` and click **Create project**.
 
 ![ChatGPT step 1](images/chatgpt-1-create.svg)
 
-**2. Add the prompt.** Open the project, click the **⋯** menu in the top right corner, choose **Project settings**, paste the prompt into **Instructions**, click **Save**.
+**2. Add the prompt.** Open the project, click the **⋯** menu in the top right corner, choose **Project settings**, paste the prompt into the **Instructions** field, click **Save**. Project instructions apply only inside that project.
 
 ![ChatGPT step 2](images/chatgpt-2-instructions.svg)
 
-**3. Use it by voice.** In the ChatGPT phone app open the project, start a new chat there (not from the general "New chat" button) and tap the voice button.
+**3. Use it by voice.** In the ChatGPT phone app open your projects (on iPhone and Android they are under **Explore**, the four-circle icon), open `Translator`, start a new chat there and tap the **Voice** icon in the message bar. OpenAI lists voice among the tools that work inside projects.
 
 ![ChatGPT step 3](images/chatgpt-3-chat.svg)
 
-**Check once:** voice must run inside the project chat, otherwise the prompt is ignored. Say one test phrase. If ChatGPT answers like a normal assistant instead of translating, your version of voice mode opened outside the project: use Claude for voice instead.
+**Good to know about ChatGPT voice:**
+- The current voice mode is called **Live**. OpenAI retires the older Advanced and Standard voices on December 11, 2026.
+- OpenAI says Live is built mainly for one-on-one talk and is not yet optimized for several speakers: it may react when two people talk to each other. Speak in turns, and use the mute button on the voice screen while the other person is not speaking to the phone.
+- If Live misreads your language, set it under **Settings → Voice → Language**.
+- Say one test phrase first. If ChatGPT answers instead of translating, the chat was started outside the project.
 
 **No Projects in your plan?** Create a custom GPT instead (Explore GPTs → Create → Configure → Instructions) and paste the prompt there. Or use the [first-message method](#other-assistants).
 
@@ -82,21 +86,19 @@ Voice mode in Claude works in project chats, and the project instructions stay a
 
 ## Gemini
 
-Uses **Gems** (custom versions of Gemini with saved instructions). Gems are created on the web and then work in the mobile app too.
+> **Voice in Gemini is not supported for this translator.** Google is replacing Gems with **skills** (for personal accounts from November 17, 2026, existing Gems are migrated automatically). Google's help center says Gems can't be used with Gemini Live, and the skills documentation does not mention Live at all. Use **Claude** or **ChatGPT** if you need voice. The steps below set up the translator as a Gemini skill for typed use and for your own test of Live.
 
-**1. Create a Gem.** Go to `gemini.google.com`, click **Explore Gems** in the left sidebar (older layouts call it **Gem manager**), then **New Gem**.
+**1. Create a skill.** Go to `gemini.google.com`, click **Customize** in the sidebar (under **More** if you don't see it), open **Skills**, click **Create**, choose **Create manually**.
 
 ![Gemini step 1](images/gemini-1-create.svg)
 
-**2. Add the prompt.** Type a name such as `Translator`, paste the prompt into **Instructions**. You can test it in the preview on the right. Click **Save**. Do not use the "rewrite instructions" helper, it can change the rules.
+**2. Add the prompt.** Name the skill `translator` (lowercase, hyphens only if you need a space), paste the prompt as its instructions and click **Create**.
 
 ![Gemini step 2](images/gemini-2-instructions.svg)
 
-**3. Use it by voice.** In the Gemini phone app open the Gem and start a voice conversation (Live).
+**3. Use it.** In a new chat type **/** and pick `translator`, then send text. You can switch the same chat to **Live**, but Google does not document whether a skill stays active in Live, so test one phrase before relying on it.
 
 ![Gemini step 3](images/gemini-3-chat.svg)
-
-**Check once:** Google has documented that Gems may not be available in Gemini Live. If Live answers like normal Gemini instead of translating, voice is not using your Gem. In that case use Claude or ChatGPT for voice.
 
 ---
 
@@ -115,8 +117,8 @@ The prompt is plain text and works with any capable chat model.
 | App | How to start voice in the project | What to check |
 |---|---|---|
 | Claude | Project chat → sound-wave icon | Works in project chats. Push-to-talk helps in noisy places. |
-| ChatGPT | Project chat → voice button | Voice must stay inside the project. Test one phrase. |
-| Gemini | Gem → Live | Live may ignore Gems. Test one phrase. |
+| ChatGPT | Project chat → Voice icon | Live is tuned for one speaker. Speak in turns, mute between turns. |
+| Gemini | Not supported for voice | Gems don't work in Live, skills in Live are undocumented. Use Claude or ChatGPT. |
 
 Tips for live conversations:
 - Hold the phone between you and the other person. Each of you speaks in turn and waits for the translation.
@@ -175,7 +177,7 @@ Assistant:  Bao nhiêu tiền?
 | Answers "Translating", "OK" or similar instead of a confirmation | Make sure the latest `prompt.md` is in the instructions, not an older version. |
 | Asks which language to use | It could not tell your language or the target. Answer once, or send a command like `to Thai`. |
 | Translates into the wrong direction | Send a command with a direction, e.g. `Thai to English`. |
-| Ignores the rules completely | The chat or the voice session started outside the project / Gem. Open a new chat inside it, then start voice there. |
+| Ignores the rules completely | The chat or the voice session started outside the project / skill. Open a new chat inside it, then start voice there. |
 | Talks back instead of translating | Same cause, or an old prompt. Update the instructions and restart voice inside the project. |
 
 ## Changelog
@@ -183,6 +185,7 @@ Assistant:  Bao nhiêu tiền?
 - **v2.1** (December 2026)
   - The translator is now voice-first: replies are made for speech, confirmations are spoken in words, recognition errors are fixed from context.
   - Guides explain how to start voice mode inside the project in each app and what to check.
+  - Gemini guide moved from Gems to skills. Voice in Gemini is marked as not supported.
 - **v2** (December 2026)
   - Fixed: a language command such as "translate from Vietnamese to Russian" got a bare "Translating" reply. Now the reply is one confirmation line with the pair, and a command followed by text is translated at once.
   - New: full auto mode. The assistant detects both languages from the chat without any command.
