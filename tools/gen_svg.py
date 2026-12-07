@@ -62,7 +62,7 @@ def sidebar(items, top_label=None):
     return s
 
 
-def chat_area(lines, input_text="Message...", x0=224):
+def chat_area(lines, input_text="Message...", x0=224, voice=None):
     s = rect(x0, 50, W - x0 - 12, H - 106, "#fff", "#d0d7de", 10)
     y = 90
     for who, txt in lines:
@@ -77,6 +77,14 @@ def chat_area(lines, input_text="Message...", x0=224):
         y += 48
     s += rect(x0 + 20, H - 110, W - x0 - 52, 40, "#fff", "#8c959f", 20)
     s += t(x0 + 40, H - 84, input_text, 14, "#8c959f")
+    if voice:
+        cx, cy = W - 56, H - 90
+        s += f"<circle cx='{cx}' cy='{cy}' r='16' fill='#1f2328'/>"
+        for i, hh in enumerate([8, 14, 8]):
+            s += f"<rect x='{cx - 8 + i * 6}' y='{cy - hh / 2}' width='3' height='{hh}' rx='1.5' fill='#fff'/>"
+        s += rect(cx - 22, cy - 22, 44, 44, "none", ACC, 22, 3)
+        s += badge(cx - 22, cy - 22, 2)
+        s += t(cx - 30, cy - 30, voice, 13, ACC, "bold", "end")
     return s
 
 
@@ -86,7 +94,7 @@ def save(name, svg):
 
 
 DEMO = [("me", "переводи с вьетнамского на русский"),
-        ("bot", "Вьетнамский → русский. Присылайте текст."),
+        ("bot", "Вьетнамский на русский. Говорите."),
         ("me", "Cho tôi hai ly cà phê sữa đá."),
         ("bot", "Два кофе со льдом и молоком, пожалуйста."),
         ("me", "Сколько стоит?"),
@@ -128,10 +136,10 @@ save("chatgpt-2-instructions.svg", frame("ChatGPT", "chatgpt.com/project", s,
      "2. ⋯ → Project settings → paste the prompt into Instructions → Save"))
 
 s = sidebar(["New chat", "Projects", "  Translator", "    New chat in project"])
-s += chat_area(DEMO, "New chat in Translator")
+s += chat_area(DEMO, "New chat in Translator", voice="Voice")
 s += side_hl(3, 1)
 save("chatgpt-3-chat.svg", frame("ChatGPT", "chatgpt.com/project", s,
-     "3. Start a new chat inside the project and send text"))
+     "3. Start a chat inside the project and turn on voice mode"))
 
 # ---------- Claude ----------
 s = sidebar(["New chat", "Chats", "Projects", "Artifacts"])
@@ -177,10 +185,10 @@ save("claude-2-instructions.svg", frame("Claude", "claude.ai/project", s,
      "2. Set project instructions → paste the prompt → Save instructions"))
 
 s = sidebar(["New chat", "Projects", "  Translator"])
-s += chat_area(DEMO, "Reply...")
+s += chat_area(DEMO, "Reply...", voice="Voice mode")
 s += side_hl(2, 1)
 save("claude-3-chat.svg", frame("Claude", "claude.ai/project", s,
-     "3. Open the project, start a chat there and send text"))
+     "3. Open the project, start a chat there, turn on voice mode"))
 
 # ---------- Gemini ----------
 s = sidebar(["New chat", "Explore Gems", "  + New Gem", "Recent..."])
@@ -218,19 +226,19 @@ save("gemini-2-instructions.svg", frame("Gemini", "gemini.google.com/gems/create
      "2. Name → paste the prompt into Instructions → Save"))
 
 s = sidebar(["New chat", "Gems", "  Translator", "Recent..."])
-s += chat_area(DEMO, "Ask Translator")
+s += chat_area(DEMO, "Ask Translator", voice="Live")
 s += side_hl(2, 1)
 save("gemini-3-chat.svg", frame("Gemini", "gemini.google.com/gem", s,
-     "3. Open the Gem from the sidebar and send text"))
+     "3. Open the Gem and talk (check that voice keeps the Gem)"))
 
 # ---------- How it works ----------
 s = [f"<svg xmlns='http://www.w3.org/2000/svg' width='{W}' height='300' viewBox='0 0 {W} 300'>",
      rect(0, 0, W, 300, "#f6f8fa", "#d0d7de", 14),
      t(W / 2, 36, "Auto mode: the pair builds itself from the chat", 18, weight="bold", anchor="middle")]
-boxes = [("You write in", "Russian", "→ asks: into which language?"),
-         ("Partner text in", "Vietnamese", "→ Russian. Pair = ru ⇄ vi"),
-         ("You write in", "Russian", "→ Vietnamese"),
-         ("New partner in", "Thai", "→ Russian. Pair = ru ⇄ th")]
+boxes = [("You say in", "Russian", "→ asks: into which language?"),
+         ("Partner says in", "Vietnamese", "→ Russian. Pair = ru ⇄ vi"),
+         ("You say in", "Russian", "→ Vietnamese"),
+         ("New partner says in", "Thai", "→ Russian. Pair = ru ⇄ th")]
 x = 24
 for i, (a, b, c) in enumerate(boxes):
     s.append(rect(x, 70, 194, 190, "#fff", "#d0d7de", 12))

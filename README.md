@@ -2,7 +2,9 @@
 
 A single prompt that turns ChatGPT, Claude, Gemini or any other AI chat into a quiet, accurate translator for **any pair of languages**.
 
-You paste it once into a project (or a Gem), then just send text. The assistant answers with the translation and nothing else.
+You paste it once into a project (or a Gem), open a chat there, switch on voice mode and talk. The assistant speaks the translation aloud and nothing else.
+
+> **Voice only.** This translator is made for voice mode in the mobile app: you speak, the other person speaks, the phone says the translation out loud. Use it as a live interpreter in a shop, a taxi or a hotel. Typed chat technically works too, but it is not how the prompt is meant to be used and the guides below assume voice.
 
 ![Auto mode](images/auto-mode.svg)
 
@@ -10,7 +12,8 @@ You paste it once into a project (or a Gem), then just send text. The assistant 
 
 - **Any languages, both ways.** Nothing is hard-coded. Works for Vietnamese ⇄ Russian, Spanish ⇄ Japanese, Arabic ⇄ German and every other pair.
 - **No setup commands needed.** The assistant works out your language and your partner's language from the chat and translates in both directions automatically.
-- **Optional commands in any language.** `Vietnamese to Russian`, `переводи с вьетнамского на русский`, `de ↔ en`, `to Japanese`, `auto`. A command gets a one-line confirmation, never a stray word like "Translating".
+- **Optional commands in any language.** `Vietnamese to Russian`, `переводи с вьетнамского на русский`, `de ↔ en`, `to Japanese`, `auto`. A command gets one short spoken confirmation, never a stray word like "Translating".
+- **Built for speech.** Replies are written for the ear: no symbols, lists or comments, just the translated sentence. Recognition slips are fixed from context.
 - **Command plus text in one message.** `to French: Where is the station?` sets the language and translates right away.
 - **Numbers done right.** Number words never stay in the source language. Spoken phrases get number words; prices, dates and phone numbers keep digits in the target format.
 - **Clean output.** Only the translation. Formatting, emoji, links and code are preserved.
@@ -20,7 +23,7 @@ You paste it once into a project (or a Gem), then just send text. The assistant 
 
 1. Copy the whole text of [`prompt.md`](prompt.md) (open it, click **Raw**, select all, copy).
 2. Create a project in your AI app and paste the prompt into its **instructions** field. Step-by-step guides with pictures are below.
-3. Open a new chat **inside that project** and send text.
+3. On your phone, open a new chat **inside that project**, switch on **voice mode** and start talking. See [Voice mode](#voice-mode) for what to check in each app.
 
 | App | Where the prompt goes | Guide |
 |---|---|---|
@@ -45,11 +48,11 @@ Uses **Projects**. Instructions saved in a project apply to every chat inside it
 
 ![ChatGPT step 2](images/chatgpt-2-instructions.svg)
 
-**3. Use it.** Start a new chat from the project page (not from the general "New chat" button) and send text.
+**3. Use it by voice.** In the ChatGPT phone app open the project, start a new chat there (not from the general "New chat" button) and tap the voice button.
 
 ![ChatGPT step 3](images/chatgpt-3-chat.svg)
 
-**On your phone:** projects created on the web show up in the ChatGPT mobile app. Open the project there and start a chat inside it.
+**Check once:** voice must run inside the project chat, otherwise the prompt is ignored. Say one test phrase. If ChatGPT answers like a normal assistant instead of translating, your version of voice mode opened outside the project: use Claude for voice instead.
 
 **No Projects in your plan?** Create a custom GPT instead (Explore GPTs → Create → Configure → Instructions) and paste the prompt there. Or use the [first-message method](#other-assistants).
 
@@ -67,11 +70,11 @@ Uses **Projects**. Project instructions apply to every chat inside the project.
 
 ![Claude step 2](images/claude-2-instructions.svg)
 
-**3. Use it.** Start a chat from the project page and send text.
+**3. Use it by voice.** In the Claude phone app go to Projects, pick `Translator`, start a chat and tap the voice mode button (the sound-wave icon next to the microphone).
 
 ![Claude step 3](images/claude-3-chat.svg)
 
-**On your phone:** open the Claude app, go to Projects, pick `Translator`, start a chat.
+Voice mode in Claude works in project chats, and the project instructions stay active. Hands-free is the default. In a noisy shop switch to push-to-talk in the voice settings.
 
 **Tip:** do not paste the prompt into Settings → personal instructions. That would turn every chat into a translator, not only this project.
 
@@ -89,9 +92,11 @@ Uses **Gems** (custom versions of Gemini with saved instructions). Gems are crea
 
 ![Gemini step 2](images/gemini-2-instructions.svg)
 
-**3. Use it.** Open the Gem from the sidebar (or from the Gems list in the mobile app) and send text.
+**3. Use it by voice.** In the Gemini phone app open the Gem and start a voice conversation (Live).
 
 ![Gemini step 3](images/gemini-3-chat.svg)
+
+**Check once:** Google has documented that Gems may not be available in Gemini Live. If Live answers like normal Gemini instead of translating, voice is not using your Gem. In that case use Claude or ChatGPT for voice.
 
 ---
 
@@ -101,18 +106,32 @@ The prompt is plain text and works with any capable chat model.
 
 - **App has projects, custom bots, spaces or agents with an instructions field:** create one and paste the prompt into that field. This is the best option because the rules apply to every new chat.
 - **App has only global custom instructions:** you can paste it there, but then every chat becomes a translator.
-- **App has nothing like that:** start a new chat and send the prompt as the first message. Then send text as usual. Repeat in each new chat. In very long chats the model may start to forget the rules; open a fresh chat if that happens.
+- **App has nothing like that:** start a new chat and send the prompt as the first message (typed), then switch to voice in that same chat. Then send text as usual. Repeat in each new chat. In very long chats the model may start to forget the rules; open a fresh chat if that happens.
 
 ---
 
+## Voice mode
+
+| App | How to start voice in the project | What to check |
+|---|---|---|
+| Claude | Project chat → sound-wave icon | Works in project chats. Push-to-talk helps in noisy places. |
+| ChatGPT | Project chat → voice button | Voice must stay inside the project. Test one phrase. |
+| Gemini | Gem → Live | Live may ignore Gems. Test one phrase. |
+
+Tips for live conversations:
+- Hold the phone between you and the other person. Each of you speaks in turn and waits for the translation.
+- Speak in full, short sentences. Pause after each one.
+- If the app has a voice language setting, set it to your own language. The prompt corrects small recognition mistakes from context.
+- Commands work by voice too: say "Vietnamese to Russian" or "auto".
+
 ## How to use it
 
-### Just send text (auto mode)
+### Just talk (auto mode)
 
 You do not have to name any language.
 
-1. Write something in your own language. If the assistant does not know yet which language to translate into, it asks once.
-2. Paste or type the other person's message. It is translated into your language, and that language becomes the partner language.
+1. Say something in your own language. If the assistant does not know yet which language to translate into, it asks once.
+2. Let the other person speak. It is translated into your language, and that language becomes the partner language.
 3. From now on everything works both ways: your language goes into the partner's, the partner's into yours.
 4. A message in a new foreign language switches the partner language.
 
@@ -120,10 +139,10 @@ You do not have to name any language.
 
 Write them in any language, with full names or codes.
 
-| You send | What happens |
+| You say | What happens |
 |---|---|
 | `Vietnamese to Russian` | Vietnamese → Russian. Text already in Russian goes into Vietnamese. |
-| `переводи с вьетнамского на русский` | Same thing, written in Russian. Reply: `Вьетнамский → русский. Присылайте текст.` |
+| `переводи с вьетнамского на русский` | Same thing, written in Russian. Reply: `Вьетнамский на русский. Говорите.` |
 | `English and Japanese` / `en ja` | Both ways. |
 | `to Spanish` | Everything into Spanish. Text already in Spanish goes into your language. |
 | `to French: Where is the station?` | Sets French and translates the sentence immediately. |
@@ -134,7 +153,7 @@ Write them in any language, with full names or codes.
 
 ```
 You:        переводи с вьетнамского на русский
-Assistant:  Вьетнамский → русский. Присылайте текст.
+Assistant:  Вьетнамский на русский. Говорите.
 You:        Cho tôi hai ly cà phê sữa đá.
 Assistant:  Два кофе со льдом и молоком, пожалуйста.
 You:        Сколько стоит?
@@ -145,6 +164,7 @@ Assistant:  Bao nhiêu tiền?
 
 - Keep one project for translation only. Do not mix it with other tasks.
 - For a long trip or a long conversation, keep one chat open: the pair is remembered inside the chat.
+- Check the internet connection before you rely on it: voice mode needs a stable connection.
 - If a translation looks off, send `auto` and the text again, or start a new chat in the project.
 - The assistant never explains its translation. If you want an explanation, ask in a normal chat outside the project.
 
@@ -155,10 +175,14 @@ Assistant:  Bao nhiêu tiền?
 | Answers "Translating", "OK" or similar instead of a confirmation | Make sure the latest `prompt.md` is in the instructions, not an older version. |
 | Asks which language to use | It could not tell your language or the target. Answer once, or send a command like `to Thai`. |
 | Translates into the wrong direction | Send a command with a direction, e.g. `Thai to English`. |
-| Ignores the rules completely | The chat was probably started outside the project / Gem. Open a new chat inside it. |
+| Ignores the rules completely | The chat or the voice session started outside the project / Gem. Open a new chat inside it, then start voice there. |
+| Talks back instead of translating | Same cause, or an old prompt. Update the instructions and restart voice inside the project. |
 
 ## Changelog
 
+- **v2.1** (December 2026)
+  - The translator is now voice-first: replies are made for speech, confirmations are spoken in words, recognition errors are fixed from context.
+  - Guides explain how to start voice mode inside the project in each app and what to check.
 - **v2** (December 2026)
   - Fixed: a language command such as "translate from Vietnamese to Russian" got a bare "Translating" reply. Now the reply is one confirmation line with the pair, and a command followed by text is translated at once.
   - New: full auto mode. The assistant detects both languages from the chat without any command.
